@@ -1,6 +1,6 @@
 // Numbers for this page, refreshed every night by the server itself. Totals only.
 window.STATS = {
- "updated": "2026-12-01T13:25-06:00",
+ "updated": "2026-12-01T13:26-06:00",
  "as_of": "2026-12-01",
  "start": "2026-09-24",
  "days_running": 68,
@@ -63,6 +63,6 @@ window.STATS = {
   "cpu_c": 67,
   "gpu_c": 48,
   "fan_pct": 43,
-  "at": "2026-12-01T13:20-06:00"
+  "at": "2026-12-01T13:26-06:00"
  }
 };
