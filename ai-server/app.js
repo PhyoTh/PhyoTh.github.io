@@ -1,5 +1,5 @@
 // Self-Hosted AI Server page: charts, chat demo and translator replay.
-// Plain JS, no libraries. All numbers are a snapshot from Dec 1, 2026.
+// Plain JS, no libraries. The numbers come from stats.js, which the server rewrites every night.
 (() => {
   "use strict";
 
@@ -8,16 +8,13 @@
   const NS = "http://www.w3.org/2000/svg";
   const DAY = 864e5;
 
-  // ---------- data (aggregates only) ----------
-  const TASKS = { // AI agent tasks started from Discord, per day (2026)
-    "09-24": 6, "09-28": 4, "10-01": 3, "10-04": 4, "10-05": 1, "10-08": 5, "10-09": 2, "10-12": 4,
-    "10-13": 4, "10-14": 6, "10-15": 2, "10-16": 1, "10-17": 3, "10-18": 2, "10-21": 3, "10-22": 4,
-    "10-23": 1, "10-24": 2, "10-28": 4, "10-29": 3, "10-30": 2, "10-31": 8, "11-01": 5, "11-02": 1,
-    "11-05": 4, "11-06": 3, "11-08": 2, "11-09": 9, "11-10": 11, "11-11": 18, "11-12": 31, "11-13": 15,
-    "11-14": 2, "11-15": 3, "11-16": 6, "11-17": 14, "11-18": 10, "11-19": 1, "11-23": 1, "11-28": 1,
-    "11-29": 3, "12-01": 2,
-  };
-  const RANGE = { start: Date.UTC(2026, 8, 24), end: Date.UTC(2026, 11, 1) };
+  // ---------- data ----------
+  const S = window.STATS || null; // totals only (see stats.js); without it the page keeps its built-in numbers
+  const dayMs = (iso) => { const [y, m, d] = iso.split("-").map(Number); return Date.UTC(y, m - 1, d); };
+  const isoOf = (t) => new Date(t).toISOString().slice(0, 10);
+  const TASKS = (S && S.tasks_per_day) || {};
+  const RANGE = { start: dayMs((S && S.start) || "2026-09-24"), end: dayMs((S && S.as_of) || "2026-12-01") };
+  const nf = new Intl.NumberFormat("en-US");
 
   const SPEED = [ // seconds per sentence on the GTX 1650 Ti (bench/FINDINGS.md)
     { group: "Typical sentence", detail: "median", before: 1.51, after: 0.52 },
@@ -31,12 +28,24 @@
     { name: "SenseVoice", value: 10.7 },
   ];
 
-  const CHAT_ANSWERS = [
-    { q: "How hot are you right now?", a: "CPU 64 °C, graphics card 46 °C, fan at 38%. All normal 👍" },
-    { q: "What do you do at night?", a: "3:30 AM I back up my main drive to my second drive. 4:30 AM I look over anything that failed and fix what I safely can. And every minute I check that everything is still up 😴" },
-    { q: "Can you upgrade yourself?", a: "Yes, 21 times so far. When I change my own code, a supervisor starts the new version and checks it's healthy before it takes over. If it isn't, the last working version comes back on its own." },
-    { q: "What's your record?", a: "49 days in a row without a restart, from Sep 24 to Nov 12. The lid has been closed the whole time." },
-  ];
+  function chatAnswers() {
+    const t = S && S.temps;
+    const up = (S && S.longest_uptime) || { days: 49, from: "2026-09-24", to: "2026-11-12", current: false };
+    const upgrades = S ? S.self_upgrades : 21;
+    const when = t && t.at ? new Date(t.at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric",
+      minute: "2-digit", timeZone: "America/Chicago" }) : null;
+    const heat = t ? `CPU ${t.cpu_c} °C, graphics card ${t.gpu_c} °C, fan at ${t.fan_pct}%. All normal 👍` +
+      (when ? ` (my last reading, ${when} Chicago time)` : "") : "CPU around 50 °C when I'm idle, fan on low. All normal 👍";
+    const record = up.current
+      ? `${up.days} days in a row without a restart so far, since ${fmtMonthDay(dayMs(up.from))}, and counting. The lid has been closed the whole time.`
+      : `${up.days} days in a row without a restart, from ${fmtMonthDay(dayMs(up.from))} to ${fmtMonthDay(dayMs(up.to))}. The lid has been closed the whole time.`;
+    return [
+      { q: "How hot are you right now?", a: heat },
+      { q: "What do you do at night?", a: "3:30 AM I back up my main drive to my second drive. 4:30 AM I look over anything that failed and fix what I safely can. 5:15 AM I update the numbers on this page. And every minute I check that everything is still up 😴" },
+      { q: "Can you upgrade yourself?", a: `Yes, ${upgrades} times so far. When I change my own code, a supervisor starts the new version and checks it's healthy before it takes over. If it isn't, the last working version comes back on its own.` },
+      { q: "What's your record?", a: record },
+    ];
+  }
 
   const LINES = [ // example sentences, not real conversations
     { who: "them", dir: "中 → EN", orig: "你今天下课以后有空吗？", trans: "Are you free after class today?", lat: "1.8 s" },
@@ -67,6 +76,19 @@
   }
   const fmtDay = (t) => new Date(t).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
   const fmtMonthDay = (t) => new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  const fmtLong = (t) => new Date(t).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+  const yearOf = (t) => new Date(t).getUTCFullYear();
+  function rangeLabel(a, b) {
+    return yearOf(a) === yearOf(b) ? `${fmtMonthDay(a)} – ${fmtMonthDay(b)}, ${yearOf(b)}`
+      : `${fmtMonthDay(a)}, ${yearOf(a)} – ${fmtMonthDay(b)}, ${yearOf(b)}`;
+  }
+  function weekLabel(mon) {
+    const a = new Date(mon), b = new Date(mon + 6 * DAY);
+    const am = a.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" });
+    const bm = b.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" });
+    return am === bm ? `${am} ${a.getUTCDate()}–${b.getUTCDate()}` : `${am} ${a.getUTCDate()} – ${bm} ${b.getUTCDate()}`;
+  }
+  const mondayOf = (t) => t - ((new Date(t).getUTCDay() + 6) % 7) * DAY;
 
   // ---------- tooltip ----------
   const tip = $(".tooltip");
@@ -196,18 +218,16 @@
 
   // ---------- chart: activity calendar ----------
   function binOf(n) { return n === 0 ? 0 : n <= 2 ? 1 : n <= 5 ? 2 : n <= 10 ? 3 : 4; }
-  function tasksOn(t) {
-    const d = new Date(t);
-    const k = `${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
-    return TASKS[k] || 0;
-  }
+  const tasksOn = (t) => TASKS[isoOf(t)] || 0;
   function renderHeat(width) {
-    const mon = (t) => t - ((new Date(t).getUTCDay() + 6) % 7) * DAY;
-    const gridStart = mon(RANGE.start);
-    const gridEnd = mon(RANGE.end) + 6 * DAY;
-    const weeks = Math.round((gridEnd - gridStart) / DAY + 1) / 7;
-    const LEFT = 34, TOP = 20, GAP = 4;
-    const cell = Math.max(12, Math.min(30, Math.floor((width - LEFT - GAP * (weeks - 1)) / weeks)));
+    const LEFT = 34, TOP = 20, GAP = 4, MIN = 14, MAX = 30;
+    const lastMon = mondayOf(RANGE.end);
+    const allWeeks = Math.round((lastMon - mondayOf(RANGE.start)) / (7 * DAY)) + 1;
+    const weeks = Math.min(allWeeks, Math.max(1, Math.floor((width - LEFT + GAP) / (MIN + GAP)))); // the newest weeks that fit
+    const gridStart = lastMon - (weeks - 1) * 7 * DAY;
+    const first = Math.max(RANGE.start, gridStart);
+    setStat("heat_range", `AI agent tasks per day, ${rangeLabel(first, RANGE.end)}`);
+    const cell = Math.max(MIN, Math.min(MAX, Math.floor((width - LEFT - GAP * (weeks - 1)) / weeks)));
     const w = LEFT + weeks * cell + (weeks - 1) * GAP;
     const height = TOP + 7 * cell + 6 * GAP;
     const svg = el("svg", { viewBox: `0 0 ${w} ${height}`, width: w, height, role: "group", "aria-label": "AI agent tasks per day" });
@@ -217,10 +237,9 @@
     });
     let lastMonth = -1;
     for (let c = 0; c < weeks; c++) {
-      const colStart = gridStart + c * 7 * DAY;
       for (let r = 0; r < 7; r++) {
-        const t = colStart + r * DAY;
-        if (t < RANGE.start || t > RANGE.end) continue;
+        const t = gridStart + (c * 7 + r) * DAY;
+        if (t < first || t > RANGE.end) continue;
         const m = new Date(t).getUTCMonth();
         if (m !== lastMonth) {
           lastMonth = m;
@@ -228,17 +247,55 @@
           svg.append(el("text", { x: LEFT + c * (cell + GAP), y: 12 }, name));
         }
         const n = tasksOn(t);
-        const g = el("g", { class: "row" });
         const rect = el("rect", {
           class: "cell", x: LEFT + c * (cell + GAP) - 1, y: TOP + r * (cell + GAP) - 1, width: cell + 2, height: cell + 2, rx: 4,
           style: `fill:var(--h${binOf(n)})`,
         });
-        g.append(rect);
-        svg.append(g);
+        svg.append(rect);
         bindTip(rect, rect, n === 1 ? "1 task" : `${n} tasks`, fmtDay(t));
       }
     }
     return svg;
+  }
+
+  // ---------- numbers in the page ----------
+  function setStat(key, value) {
+    document.querySelectorAll(`[data-stat="${key}"]`).forEach((n) => { n.textContent = value; });
+  }
+  function derive() {
+    const days = [];
+    for (let t = RANGE.start; t <= RANGE.end; t += DAY) days.push([t, tasksOn(t)]);
+    const weeks = new Map();
+    for (const [t, n] of days) weeks.set(mondayOf(t), (weeks.get(mondayOf(t)) || 0) + n);
+    let week = [RANGE.start, 0];
+    for (const [mon, n] of weeks) if (n > week[1]) week = [mon, n];
+    let day = [RANGE.start, 0];
+    for (const [t, n] of days) if (n > day[1]) day = [t, n];
+    return { days, active: days.filter(([, n]) => n > 0).length, week, day };
+  }
+  function fillStats(d) {
+    if (!S) return;
+    const up = S.longest_uptime;
+    const set = {
+      days_running: nf.format(S.days_running), tasks_total: nf.format(S.tasks_total), sentences: nf.format(S.sentences),
+      commits: nf.format(S.commits), projects: nf.format(S.projects), backups: nf.format(S.backups),
+      self_upgrades: nf.format(S.self_upgrades), uptime_days: nf.format(up.days),
+      uptime_note: up.current ? "in a row without a restart, and counting" : "longest run without a single restart",
+      translation_cost: S.translation_cost_usd.toFixed(2),
+      cost_per_sentence: `${((S.translation_cost_usd / Math.max(1, S.sentences)) * 100).toFixed(1)}¢`,
+      active_days: nf.format(d.active), total_days: nf.format(d.days.length),
+      week_total: nf.format(d.week[1]), week_label: weekLabel(d.week[0]),
+      day_total: nf.format(d.day[1]), day_label: fmtMonthDay(d.day[0]),
+      heat_note: "Each square is one day; darker means more tasks." +
+        (isoOf(d.week[0]) === "2026-11-09" ? " The busy week in mid-November is when I had it build its own alert system." : ""),
+      updated_long: fmtLong(dayMs(S.as_of)),
+    };
+    for (const [k, v] of Object.entries(set)) setStat(k, v);
+    // If the nightly update stops (server down), say so instead of claiming it is running.
+    if ((Date.now() - new Date(S.updated).getTime()) / DAY > 2) {
+      $("#status").classList.add("stale");
+      setStat("status_text", `Ran 24/7 from Sep 24, 2026 · last check-in ${fmtMonthDay(dayMs(S.as_of))}`);
+    }
   }
 
   // ---------- chat demo ----------
@@ -297,7 +354,7 @@
     const chips = $("#chips");
     chips.replaceChildren();
     let busy = false;
-    CHAT_ANSWERS.forEach((qa) => {
+    chatAnswers().forEach((qa) => {
       const b = h("button", "chip-btn", qa.q);
       b.type = "button";
       b.addEventListener("click", async () => {
@@ -384,6 +441,8 @@
 
   // ---------- boot ----------
   function boot() {
+    const d = derive();
+    fillStats(d);
     responsive($("#speed-plot"), renderSpeed);
     responsive($("#models-plot"), renderModels);
     responsive($("#heat-plot"), renderHeat);
@@ -394,9 +453,8 @@
     wireTable($("#models"), makeTable(
       ["Model", "Mistakes per 100 characters"],
       MODELS.map((m) => [m.picked ? `${m.name} (picked)` : m.name, m.value.toFixed(1)]), [1]));
-    const days = [];
-    for (let t = RANGE.start; t <= RANGE.end; t += DAY) { const n = tasksOn(t); if (n) days.push([fmtMonthDay(t), String(n)]); }
-    wireTable($("#activity"), makeTable(["Day", "Tasks"], days, [1]));
+    const rows = d.days.filter(([, n]) => n > 0).map(([t, n]) => [fmtLong(t), String(n)]);
+    wireTable($("#activity"), makeTable(["Day", "Tasks"], rows, [1]));
 
     setupChat();
     setupReplay();

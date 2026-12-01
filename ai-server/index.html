@@ -3,11 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Self-Hosted AI Server · PhyoTh</title>
+<title>Self-Hosted AI Server · Phyo Thant</title>
+<meta name="author" content="Phyo Thant">
+<link rel="canonical" href="https://phyoth.github.io/ai-server/">
 <meta name="description" content="An old gaming laptop turned into an always-on AI server: AI agents I run from Discord, and a live Mandarin–English translator on its own graphics card.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Self-Hosted AI Server">
 <meta property="og:description" content="An old gaming laptop turned into an always-on AI server: AI agents run from Discord and a live Mandarin–English translator on its own GPU.">
+<meta property="og:url" content="https://phyoth.github.io/ai-server/">
+<meta property="og:site_name" content="Phyo Thant">
+<meta property="og:image" content="https://phyoth.github.io/ai-server/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Self-Hosted AI Server by Phyo Thant: an old gaming laptop running AI agents and a live translator">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='9' width='26' height='15' rx='4' fill='%23257de0'/%3E%3Ccircle cx='23.5' cy='19' r='2.4' fill='%2364e07a'/%3E%3C/svg%3E">
@@ -17,20 +26,25 @@
 <div class="wrap">
 
 <header class="topbar">
-  <a class="handle" href="https://github.com/PhyoTh">PhyoTh</a>
+  <a class="handle" href="#">Phyo Thant</a>
   <nav aria-label="Sections">
     <a href="#machine">The machine</a>
     <a href="#agent">AI agent</a>
     <a href="#translator">Translator</a>
     <a href="#routine">Daily routine</a>
   </nav>
+  <div class="links">
+    <!-- LinkedIn: set href and remove "hidden" once the owner gives the URL -->
+    <a class="btn" id="linkedin" href="#" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85V1.15zm4.94 12.24V6.17H2.54v7.22h2.4zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25S2.4 3.22 2.4 3.93c0 .7.52 1.25 1.33 1.25h.01zm4.91 8.21V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.87h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.2v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.22 0 7.22h2.4z"/></svg><span>LinkedIn</span></a>
+    <a class="btn" href="https://github.com/PhyoTh"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+  </div>
 </header>
 
 <main>
 
 <section class="hero">
   <div>
-    <p class="status"><span class="led" aria-hidden="true"></span>Running 24/7 since Sep 24, 2026</p>
+    <p class="status" id="status"><span class="led" aria-hidden="true"></span><span data-stat="status_text">Running 24/7 since Sep 24, 2026</span></p>
     <h1>Self-Hosted AI Server</h1>
     <p class="lede">I turned an old gaming laptop into an always-on AI server. I <strong>text it tasks from Discord</strong> and an AI agent does the work on the laptop. It also runs a <strong>live Mandarin ↔ English translator</strong> on its own graphics card.</p>
   </div>
@@ -94,17 +108,17 @@
 <section class="numbers" aria-label="Highlights">
   <div class="card hero-figure">
     <p class="label">Running for</p>
-    <p class="big">68<small>days</small></p>
+    <p class="big"><span data-stat="days_running">68</span><small>days</small></p>
     <p class="sub">Lid closed the whole time: no screen, no keyboard. I reach it only over a private network.</p>
   </div>
   <div class="card tile">
     <p class="label">Tasks done by the AI agent</p>
-    <p class="value">216</p>
+    <p class="value" data-stat="tasks_total">217</p>
     <p class="sub">each one sent from Discord</p>
   </div>
   <div class="card tile">
     <p class="label">Sentences translated</p>
-    <p class="value">1,486</p>
+    <p class="value" data-stat="sentences">1,486</p>
     <p class="sub">Mandarin ↔ English, live</p>
   </div>
   <div class="card tile">
@@ -114,8 +128,8 @@
   </div>
   <div class="card tile">
     <p class="label">Code changes committed</p>
-    <p class="value">349</p>
-    <p class="sub">across 11 projects on the server</p>
+    <p class="value" data-stat="commits">349</p>
+    <p class="sub">across <span data-stat="projects">11</span> projects on the server</p>
   </div>
 </section>
 
@@ -139,10 +153,10 @@
       </ul>
     </div>
     <div class="facts">
-      <div class="card fact"><span class="emoji" aria-hidden="true">🏁</span><p class="value">49 days</p><p class="sub">longest run without a single restart</p></div>
+      <div class="card fact"><span class="emoji" aria-hidden="true">🏁</span><p class="value"><span data-stat="uptime_days">49</span> days</p><p class="sub" data-stat="uptime_note">longest run without a single restart</p></div>
       <div class="card fact"><span class="emoji" aria-hidden="true">🌡️</span><p class="value">~50 °C</p><p class="sub">when idle; it switches its own fan boost on and off</p></div>
       <div class="card fact"><span class="emoji" aria-hidden="true">🔋</span><p class="value">80%</p><p class="sub">battery cap, so a battery that never unplugs lasts longer</p></div>
-      <div class="card fact"><span class="emoji" aria-hidden="true">💾</span><p class="value">18</p><p class="sub">nightly backups kept on its second drive</p></div>
+      <div class="card fact"><span class="emoji" aria-hidden="true">💾</span><p class="value" data-stat="backups">17</p><p class="sub">nightly backups kept on its second drive</p></div>
     </div>
   </div>
 </section>
@@ -179,13 +193,13 @@
       <div class="card step"><span class="n">1</span><div><h3>I send a message</h3><p>From my phone, in Discord. Each channel is its own conversation, so several tasks can run at the same time.</p></div></div>
       <div class="card step"><span class="n">2</span><div><h3>The agent does the work</h3><p>It runs on the laptop itself: reads logs, edits code, runs the tests, and reports back in plain English.</p></div></div>
       <div class="card step"><span class="n">3</span><div><h3>A supervisor keeps it safe</h3><p>The agent can even rewrite its own Discord bot. A supervisor health-checks every new version, and if one fails it switches back to the last working version by itself.</p></div></div>
-      <div class="pill-stat"><b>21</b><span>times the agent upgraded its own bot, each version health-checked before it took over</span></div>
+      <div class="pill-stat"><b data-stat="self_upgrades">21</b><span>times the agent upgraded its own bot, each version health-checked before it took over</span></div>
     </div>
   </div>
 
   <figure class="card chart mt" id="activity">
     <div class="chart-head">
-      <div><h3>When I put it to work</h3><p class="sub">AI agent tasks per day, Sep 24 – Dec 1, 2026</p></div>
+      <div><h3>When I put it to work</h3><p class="sub" data-stat="heat_range">AI agent tasks per day, Sep 24 – Dec 1, 2026</p></div>
       <button class="table-toggle" type="button" aria-expanded="false">Show table</button>
     </div>
     <div class="heat-layout">
@@ -194,12 +208,12 @@
         <div class="scale" aria-hidden="true"><span>Fewer</span><i style="background:var(--h0)"></i><i style="background:var(--h1)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i><i style="background:var(--h4)"></i><span>More</span></div>
       </div>
       <div class="stat-rows">
-        <div><b>42</b><span>of 69 days had at least one task</span></div>
-        <div><b>89</b><span>tasks in the busiest week, Nov 9–15</span></div>
-        <div><b>31</b><span>tasks on the busiest day, Nov 12</span></div>
+        <div><b data-stat="active_days">42</b><span>of <span data-stat="total_days">69</span> days had at least one task</span></div>
+        <div><b data-stat="week_total">89</b><span>tasks in the busiest week, <span data-stat="week_label">Nov 9–15</span></span></div>
+        <div><b data-stat="day_total">31</b><span>tasks on the busiest day, <span data-stat="day_label">Nov 12</span></span></div>
       </div>
     </div>
-    <p class="chart-note">Each square is one day; darker means more tasks. The busy week in mid-November is when I had it build its own alert system.</p>
+    <p class="chart-note" data-stat="heat_note">Each square is one day; darker means more tasks. The busy week in mid-November is when I had it build its own alert system.</p>
     <div class="table-wrap" hidden></div>
   </figure>
 </section>
@@ -223,7 +237,7 @@
       <div class="card stat-rows">
         <div><b>~2 s</b><span>from the end of a sentence to its translation on the other phone</span></div>
         <div><b>87%</b><span>meaning accuracy on recorded phone calls and meetings, graded blind</span></div>
-        <div><b>0.4¢</b><span>per sentence: $6.61 for all 1,486 sentences, at API prices</span></div>
+        <div><b data-stat="cost_per_sentence">0.4¢</b><span>per sentence: $<span data-stat="translation_cost">6.61</span> for all <span data-stat="sentences">1,486</span> sentences, at API prices</span></div>
       </div>
       <div class="card how">
         <h3>How I made it 3× faster</h3>
@@ -287,12 +301,13 @@
 </main>
 
 <footer>
-  <p>Numbers are a snapshot from December 1, 2026. The translator holds real, private conversations, so it is not public; the demo above replays example sentences.</p>
-  <p><a href="https://github.com/PhyoTh">github.com/PhyoTh</a></p>
+  <p>The server updates these numbers itself every night (last update: <span data-stat="updated_long">December 1, 2026</span>). The translator holds real, private conversations, so it is not public; the demo above replays example sentences.</p>
+  <p>Phyo Thant · <a href="https://github.com/PhyoTh">GitHub</a><span id="linkedin-foot" hidden> · <a href="#">LinkedIn</a></span></p>
 </footer>
 
 </div>
 <div class="tooltip" hidden></div>
+<script src="stats.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

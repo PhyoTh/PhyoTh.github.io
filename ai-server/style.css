@@ -90,12 +90,22 @@ a:hover { text-decoration: underline; }
 .topbar nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 15px; }
 .topbar nav a { color: var(--ink-2); }
 .topbar nav a:hover { color: var(--ink); text-decoration: none; }
+.topbar nav { margin-left: auto; margin-right: 8px; }
+.links { display: flex; gap: 8px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px;
+  background: var(--card); border: 1px solid var(--line); color: var(--ink); font-size: 14px; font-weight: 500;
+}
+.btn:hover { text-decoration: none; border-color: var(--axis); }
+.btn svg { width: 15px; height: 15px; fill: currentColor; }
+.btn[hidden] { display: none; }
 
 /* ---------- hero ---------- */
 .hero {
   display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: center;
   padding: 32px 0 24px;
 }
+.status.stale .led { background: var(--muted-bar); animation: none; box-shadow: none; }
 .status {
   display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px;
   padding: 5px 12px 5px 10px; border-radius: 999px;
@@ -174,7 +184,7 @@ h3 { font-size: 18px; margin: 0 0 4px; letter-spacing: -0.01em; }
 
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
 .stack { display: grid; gap: 16px; }
-.mt { margin-top: 16px; }
+.mt, figure.chart.mt { margin-top: 16px; }
 
 /* ---------- machine ---------- */
 .specs { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
@@ -381,6 +391,7 @@ footer p { margin: 0; max-width: 46em; }
 @media (max-width: 560px) {
   .wrap { padding: 0 14px 40px; }
   .topbar nav { display: none; }
+  .btn { padding: 6px 10px; }
   .card { padding: 18px; border-radius: 16px; }
   .tile .value { font-size: 28px; }
   .tiles-3 { grid-template-columns: 1fr; }
