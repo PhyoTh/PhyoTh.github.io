@@ -1,10 +1,10 @@
 // Numbers for this page, refreshed every night by the server itself. Totals only.
 window.STATS = {
- "updated": "2026-12-01T13:19-06:00",
+ "updated": "2026-12-01T13:25-06:00",
  "as_of": "2026-12-01",
  "start": "2026-09-24",
  "days_running": 68,
- "tasks_total": 217,
+ "tasks_total": 218,
  "tasks_per_day": {
   "2026-09-24": 6,
   "2026-09-27": 3,
@@ -45,13 +45,13 @@ window.STATS = {
   "2026-11-23": 1,
   "2026-11-28": 2,
   "2026-11-29": 2,
-  "2026-12-01": 3
+  "2026-12-01": 4
  },
  "self_upgrades": 21,
  "sentences": 1486,
  "translation_cost_usd": 6.61,
- "commits": 349,
- "projects": 11,
+ "commits": 351,
+ "projects": 12,
  "backups": 17,
  "longest_uptime": {
   "days": 49,
@@ -60,9 +60,9 @@ window.STATS = {
   "current": false
  },
  "temps": {
-  "cpu_c": 65,
-  "gpu_c": 47,
-  "fan_pct": 38,
-  "at": "2026-12-01T13:16-06:00"
+  "cpu_c": 67,
+  "gpu_c": 48,
+  "fan_pct": 43,
+  "at": "2026-12-01T13:20-06:00"
  }
 };
