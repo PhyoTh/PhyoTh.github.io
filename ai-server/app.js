@@ -18,7 +18,7 @@
 
   const SPEED = [ // seconds per sentence on the GTX 1650 Ti (bench/FINDINGS.md)
     { group: "Typical sentence", detail: "median", before: 1.51, after: 0.52 },
-    { group: "Slow sentence", detail: "the slowest 1 in 10", before: 2.74, after: 0.90 },
+    { group: "Slow sentence", detail: "the slowest 1 in 10", before: 2.72, after: 0.90 },
   ];
 
   const MODELS = [ // character error rate, phone conversations, 200 utterances

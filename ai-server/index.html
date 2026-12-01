@@ -239,10 +239,10 @@
         <div><b data-stat="cost_per_sentence">0.4¢</b><span>per sentence: $<span data-stat="translation_cost">6.61</span> for all <span data-stat="sentences">1,486</span> sentences, at API prices</span></div>
       </div>
       <div class="card how">
-        <h3>How I made it 3× faster</h3>
+        <h3>How I made it fast</h3>
         <p>The speech model is <b>4.7 GB</b>, but the graphics card only has <b>4 GB</b>, and this card is slow at the usual "half-size" math.</p>
-        <p>So I store the biggest part of the model at half size to make it fit, but do the math at full size, one block at a time. While it picks words, it reuses the work it has already done instead of starting over.</p>
-        <p>The result: the same transcripts, <b>3× faster</b>, and the model loads in 3 seconds instead of 18.</p>
+        <p>First I made it reuse the work it had already done while picking words, instead of redoing it at every step: about <b>4× faster</b> decoding.</p>
+        <p>Then I stored the biggest part of the model at half size so it fits, but did the math at full size, one block at a time. That step alone made it <b>3× faster</b>, with the same transcripts, and the model now loads in 3 seconds instead of 30.</p>
       </div>
     </div>
   </div>
