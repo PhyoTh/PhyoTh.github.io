@@ -89,6 +89,15 @@
     return am === bm ? `${am} ${a.getUTCDate()}–${b.getUTCDate()}` : `${am} ${a.getUTCDate()} – ${bm} ${b.getUTCDate()}`;
   }
   const mondayOf = (t) => t - ((new Date(t).getUTCDay() + 6) % 7) * DAY;
+  const hourLabel = (h) => `${h % 12 === 0 ? 12 : h % 12} ${h < 12 ? "AM" : "PM"}`;
+  const byHour = () => (S && Array.isArray(S.tasks_by_hour) && S.tasks_by_hour.length === 24 ? S.tasks_by_hour : null);
+  function peakHour() {
+    const b = byHour();
+    if (!b) return null;
+    let best = 0;
+    b.forEach((n, i) => { if (n > b[best]) best = i; });
+    return best;
+  }
 
   // ---------- tooltip ----------
   const tip = $(".tooltip");
@@ -280,7 +289,9 @@
       days_running: nf.format(S.days_running), tasks_total: nf.format(S.tasks_total), sentences: nf.format(S.sentences),
       commits: nf.format(S.commits), projects: nf.format(S.projects), backups: nf.format(S.backups),
       self_upgrades: nf.format(S.self_upgrades), uptime_days: nf.format(up.days),
-      uptime_note: up.current ? "in a row without a restart, and counting" : "longest run without a single restart",
+      uptime_note: up.current ? "days in a row without a restart, and counting" : "days in a row without a restart",
+      rollbacks: nf.format(S.rollbacks || 0),
+      sentences_round: nf.format(Math.floor(S.sentences / 100) * 100),
       translation_cost: S.translation_cost_usd.toFixed(2),
       cost_per_sentence: `${((S.translation_cost_usd / Math.max(1, S.sentences)) * 100).toFixed(1)}¢`,
       active_days: nf.format(d.active), total_days: nf.format(d.days.length),
@@ -290,6 +301,8 @@
         (isoOf(d.week[0]) === "2026-11-09" ? " The busy week in mid-November is when I had it build its own alert system." : ""),
       updated_long: fmtLong(dayMs(S.as_of)),
     };
+    const ph = peakHour();
+    if (ph !== null) set.peak_hour = hourLabel(ph);
     for (const [k, v] of Object.entries(set)) setStat(k, v);
     // If the nightly update stops (server down), say so instead of claiming it is running.
     if ((Date.now() - new Date(S.updated).getTime()) / DAY > 2) {
@@ -420,11 +433,14 @@
           lines.append(l.box);
           await sleep(30);
           l.box.classList.remove("pending");
+          const screen = lines.closest(".screen");
+          screen.classList.add("talking");
           const chars = [...d.orig];
           for (let i = 1; i <= chars.length; i++) {
             l.orig.textContent = chars.slice(0, i).join("");
             await sleep(d.who === "them" ? 90 : 45);
           }
+          screen.classList.remove("talking");
           await sleep(650);
           l.trans.textContent = d.trans;
           l.lat.textContent = `⏱ ${d.lat}`;
@@ -439,6 +455,127 @@
     })();
   }
 
+  // ---------- count-up numbers ----------
+  function countUp() {
+    if (STATIC) return;
+    const run = (el) => {
+      const final = el.textContent;
+      const m = final.match(/^([^\d]*)([\d,]*\.?\d+)([\s\S]*)$/);
+      if (!m) return;
+      const decimals = (m[2].split(".")[1] || "").length;
+      const target = parseFloat(m[2].replace(/,/g, ""));
+      const fmt = new Intl.NumberFormat("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      const t0 = performance.now(), dur = 1300;
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = k < 1 ? m[1] + fmt.format(target * e) + m[3] : final;
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { io.unobserve(e.target); run(e.target); }
+    }), { threshold: 0.6 });
+    document.querySelectorAll(".count").forEach((el) => io.observe(el));
+  }
+
+  // ---------- "last night" ticker ----------
+  function setupTicker() {
+    const items = (S && Array.isArray(S.last_night) && S.last_night) || [];
+    if (!items.length) return;
+    const box = $("#ticker"), track = $("#ticker-track");
+    const build = (hidden) => items.map((e) => {
+      const it = h("span", "ticker-item");
+      it.append(h("b", null, e.time), document.createTextNode(e.text));
+      if (hidden) it.setAttribute("aria-hidden", "true");
+      return it;
+    });
+    track.replaceChildren(...build(false));
+    if (STATIC) box.classList.add("static");
+    else track.append(...build(true)); // a second copy makes the loop seamless
+    box.hidden = false;
+  }
+
+  // ---------- living hero: tilt, bubble pops, LED blinks ----------
+  function restartAnim(node, cls) {
+    node.classList.remove(cls);
+    node.getBoundingClientRect();
+    node.classList.add(cls);
+  }
+  function setupHero() {
+    const art = $(".hero-art"), svg = art && art.querySelector("svg");
+    if (!svg || STATIC) return;
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      art.addEventListener("pointermove", (e) => {
+        const r = art.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        svg.style.transform = `perspective(900px) rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 14).toFixed(2)}deg)`;
+      });
+      art.addEventListener("pointerleave", () => { svg.style.transform = ""; });
+    }
+    const pops = [...svg.querySelectorAll(".pop-g")], leds = $("#leds");
+    let i = 0;
+    const beat = () => {
+      if (document.hidden) return;
+      restartAnim(pops[i++ % pops.length], "pop");
+      restartAnim(leds, "blink");
+    };
+    setTimeout(() => { beat(); setInterval(beat, 3200); }, 900);
+  }
+
+  // ---------- 24-hour clock ----------
+  const hourBin = (n, max) => (n === 0 ? 0 : Math.min(4, Math.max(1, Math.ceil((4 * n) / max))));
+  function renderClock(width) {
+    const size = Math.min(360, Math.max(250, width));
+    const c = size / 2, rO = size * 0.36, rI = size * 0.245;
+    const b = byHour() || new Array(24).fill(0);
+    const max = Math.max(1, ...b);
+    const svg = el("svg", { viewBox: `0 0 ${size} ${size}`, width: size, height: size, role: "group",
+      "aria-label": "Tasks per hour of the day on a 24-hour clock" });
+    const pt = (r, hr) => { const a = (hr / 24) * 2 * Math.PI - Math.PI / 2; return [c + r * Math.cos(a), c + r * Math.sin(a)]; };
+    const rn = rI - 11;
+    const [nx1, ny1] = pt(rn, 22), [nx2, ny2] = pt(rn, 30);
+    svg.append(el("path", { class: "night-arc", d: `M${nx1},${ny1} A${rn},${rn} 0 0 1 ${nx2},${ny2}` }));
+    const [mx, my] = pt(rn - 15, 2);
+    svg.append(el("text", { class: "small", x: mx, y: my + 4, "text-anchor": "middle" }, "night"));
+    for (let hr = 0; hr < 24; hr++) {
+      const n = b[hr] || 0;
+      const [x0, y0] = pt(rO, hr + 0.04), [x1, y1] = pt(rO, hr + 0.96), [x2, y2] = pt(rI, hr + 0.96), [x3, y3] = pt(rI, hr + 0.04);
+      const path = el("path", { class: "cell", style: `fill:var(--h${hourBin(n, max)})`,
+        d: `M${x0},${y0} A${rO},${rO} 0 0 1 ${x1},${y1} L${x2},${y2} A${rI},${rI} 0 0 0 ${x3},${y3} Z` });
+      svg.append(path);
+      bindTip(path, path, n === 1 ? "1 task" : `${n} tasks`, `${hourLabel(hr)} – ${hourLabel((hr + 1) % 24)}`);
+    }
+    [[0, "12 AM"], [6, "6 AM"], [12, "12 PM"], [18, "6 PM"]].forEach(([hr, label]) => {
+      const [x, y] = pt(rO + 24, hr);
+      svg.append(el("text", { class: "hr", x, y: y + 4, "text-anchor": "middle" }, label));
+    });
+    [[3.5, "1"], [4.5, "2"], [5.25, "3"]].forEach(([hr, label]) => {
+      const [x, y] = pt(rO + 10, hr);
+      const g = el("g", { class: "marker" });
+      g.append(el("circle", { cx: x, cy: y, r: 9 }), el("text", { x, y: y + 4, "text-anchor": "middle" }, label));
+      svg.append(g);
+    });
+    const ph = peakHour();
+    svg.append(el("text", { class: "big", x: c, y: c + 4, "text-anchor": "middle" }, ph === null ? "—" : hourLabel(ph)));
+    svg.append(el("text", { class: "small", x: c, y: c + 24, "text-anchor": "middle" }, "busiest hour"));
+    return svg;
+  }
+
+  // ---------- waveform ----------
+  function setupWave() {
+    const w = $("#wave");
+    if (!w) return;
+    for (let i = 0; i < 18; i++) {
+      const bar = document.createElement("i");
+      const amp = (0.35 + 0.65 * Math.abs(Math.sin(i * 1.7 + 0.4))).toFixed(2);
+      bar.style.setProperty("--amp", amp);
+      bar.style.transform = `scaleY(${(amp * 0.55).toFixed(2)})`;
+      bar.style.animationDelay = `${(-(i * 0.37) % 0.8).toFixed(2)}s`;
+      w.append(bar);
+    }
+  }
+
   // ---------- boot ----------
   function boot() {
     const d = derive();
@@ -446,6 +583,12 @@
     responsive($("#speed-plot"), renderSpeed);
     responsive($("#models-plot"), renderModels);
     responsive($("#heat-plot"), renderHeat);
+    if (byHour()) {
+      responsive($("#clock-plot"), renderClock);
+      wireTable($("#clock"), makeTable(["Hour", "Tasks"], byHour().map((n, hr) => [`${hourLabel(hr)} – ${hourLabel((hr + 1) % 24)}`, String(n)]), [1]));
+    } else {
+      $("#clock").hidden = true;
+    }
 
     wireTable($("#speed"), makeTable(
       ["Sentence", "Original", "After"],
@@ -457,7 +600,11 @@
     wireTable($("#activity"), makeTable(["Day", "Tasks"], rows, [1]));
 
     setupChat();
+    setupWave();
     setupReplay();
+    setupTicker();
+    setupHero();
+    countUp();
     addEventListener("scroll", hideTip, { passive: true });
   }
 

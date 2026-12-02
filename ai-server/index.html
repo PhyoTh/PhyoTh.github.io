@@ -23,6 +23,8 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="night">
+<div class="stars" aria-hidden="true"></div>
 <div class="wrap">
 
 <header class="topbar">
@@ -39,7 +41,10 @@
   </div>
 </header>
 
-<main>
+<div class="ticker" id="ticker" hidden>
+  <span class="ticker-label"><span aria-hidden="true">🌙</span> Last night<span class="long"> on the server</span></span>
+  <div class="ticker-viewport"><div class="ticker-track" id="ticker-track"></div></div>
+</div>
 
 <section class="hero">
   <div>
@@ -54,8 +59,8 @@
           <stop offset="0" class="lid-s1"/><stop offset="1" class="lid-s2"/>
         </linearGradient>
         <radialGradient id="floorGrad">
-          <stop offset="0" stop-color="#000" stop-opacity=".22"/>
-          <stop offset="1" stop-color="#000" stop-opacity="0"/>
+          <stop offset="0" class="floor-s1"/>
+          <stop offset="1" class="floor-s2"/>
         </radialGradient>
       </defs>
       <ellipse cx="228" cy="246" rx="190" ry="52" fill="url(#floorGrad)"/>
@@ -75,9 +80,11 @@
         <rect x="63" y="22.5" width="14" height="1.8" rx=".9" fill="#fff"/><rect x="63" y="26" width="9" height="1.8" rx=".9" fill="#fff"/>
       </g>
       <!-- power + activity lights -->
-      <ellipse class="pglow" cx="244" cy="255" rx="8" ry="5" transform="rotate(-22 244 255)"/>
-      <ellipse class="pled" cx="244" cy="255" rx="2.6" ry="1.5" transform="rotate(-22 244 255)"/>
-      <ellipse class="pled" cx="252.5" cy="251.5" rx="2.6" ry="1.5" transform="rotate(-22 252.5 251.5)" style="opacity:.55"/>
+      <g class="leds" id="leds">
+        <ellipse class="pglow" cx="244" cy="255" rx="8" ry="5" transform="rotate(-22 244 255)"/>
+        <ellipse class="pled" cx="244" cy="255" rx="2.6" ry="1.5" transform="rotate(-22 244 255)"/>
+        <ellipse class="pled" cx="252.5" cy="251.5" rx="2.6" ry="1.5" transform="rotate(-22 252.5 251.5)" style="opacity:.55"/>
+      </g>
       <!-- signal -->
       <g class="waves">
         <path d="M333 156 a 9 9 0 0 1 14 0"/>
@@ -85,51 +92,69 @@
         <path d="M321 142 a 25 25 0 0 1 38 0"/>
       </g>
       <!-- floating messages -->
-      <g class="bubble-g">
+      <g class="bubble-g b1"><g class="pop-g">
         <rect class="bubble-box" x="0" y="30" width="176" height="52" rx="14"/>
         <text class="bubble-t dim" x="16" y="50">Me · Discord</text>
         <text class="bubble-t" x="16" y="69">is the backup ok?</text>
-      </g>
-      <g class="bubble-g b2">
+      </g></g>
+      <g class="bubble-g b2"><g class="pop-g">
         <rect class="bubble-box acc" x="96" y="92" width="196" height="52" rx="14"/>
         <text class="bubble-t dim w" x="112" y="112" style="opacity:.85">AI agent</text>
         <text class="bubble-t w" x="112" y="131">Fixed it and tested ✅</text>
-      </g>
-      <g class="bubble-g b3">
+      </g></g>
+      <g class="bubble-g b3"><g class="pop-g">
         <rect class="bubble-box" x="290" y="18" width="148" height="52" rx="14"/>
         <text class="bubble-t dim" x="306" y="38">Translator</text>
         <text class="bubble-t" x="306" y="57">你好 → Hello</text>
-      </g>
+      </g></g>
     </svg>
   </div>
 </section>
 
+</div>
+</div>
+
+<div class="wrap">
+<main>
+
 <section class="numbers" aria-label="Highlights">
   <div class="card hero-figure">
     <p class="label">Running for</p>
-    <p class="big"><span data-stat="days_running">68</span><small>days</small></p>
+    <p class="big"><span class="count" data-stat="days_running">68</span><small>days</small></p>
     <p class="sub">Lid closed the whole time: no screen, no keyboard. I reach it only over a private network.</p>
   </div>
   <div class="card tile">
     <p class="label">Tasks done by the AI agent</p>
-    <p class="value" data-stat="tasks_total">217</p>
+    <p class="value count" data-stat="tasks_total">217</p>
     <p class="sub">each one sent from Discord</p>
   </div>
   <div class="card tile">
     <p class="label">Sentences translated</p>
-    <p class="value" data-stat="sentences">1,486</p>
+    <p class="value count" data-stat="sentences">1,486</p>
     <p class="sub">Mandarin ↔ English, live</p>
   </div>
   <div class="card tile">
     <p class="label">Faster speech recognition</p>
-    <p class="value">3×</p>
+    <p class="value count">3×</p>
     <p class="sub">1.51 s → 0.52 s per sentence</p>
   </div>
   <div class="card tile">
     <p class="label">Code changes committed</p>
-    <p class="value" data-stat="commits">349</p>
+    <p class="value count" data-stat="commits">349</p>
     <p class="sub">across <span data-stat="projects">11</span> projects on the server</p>
   </div>
+</section>
+
+<section class="badges" aria-labelledby="badges-title">
+  <div class="badges-head"><h2 id="badges-title">Achievements unlocked</h2><span>earned by the server itself</span></div>
+  <ul class="badge-list">
+    <li class="badge"><span class="medal" aria-hidden="true">🏁</span><div><b>Marathon</b><span><span class="count" data-stat="uptime_days">49</span> <span data-stat="uptime_note">days in a row without a restart</span></span></div></li>
+    <li class="badge"><span class="medal" aria-hidden="true">🧬</span><div><b>Self-improver</b><span><span class="count" data-stat="self_upgrades">21</span> self-upgrades, each one health-checked</span></div></li>
+    <li class="badge"><span class="medal" aria-hidden="true">🛡️</span><div><b>Unbroken</b><span><span class="count" data-stat="rollbacks">0</span> emergency rollbacks ever needed</span></div></li>
+    <li class="badge"><span class="medal" aria-hidden="true">🕕️</span><div><b>Peak hour</b><span>I send it the most work at <span data-stat="peak_hour">6 PM</span></span></div></li>
+    <li class="badge"><span class="medal" aria-hidden="true">🌏</span><div><b>Polyglot</b><span><span class="count" data-stat="sentences_round">1,400</span>+ sentences translated</span></div></li>
+    <li class="badge"><span class="medal" aria-hidden="true">⚡️</span><div><b>Speed run</b><span>speech recognition made <span class="count">3</span>× faster</span></div></li>
+  </ul>
 </section>
 
 <section class="block" id="machine">
@@ -152,10 +177,10 @@
       </ul>
     </div>
     <div class="facts">
-      <div class="card fact"><span class="emoji" aria-hidden="true">🏁</span><p class="value"><span data-stat="uptime_days">49</span> days</p><p class="sub" data-stat="uptime_note">longest run without a single restart</p></div>
+      <div class="card fact"><span class="emoji" aria-hidden="true">🧠</span><p class="value"><span class="count">1.15</span> B</p><p class="sub">parameters in the speech model it squeezes onto a 4 GB graphics card</p></div>
       <div class="card fact"><span class="emoji" aria-hidden="true">🌡️</span><p class="value">~50 °C</p><p class="sub">when idle; it switches its own fan boost on and off</p></div>
       <div class="card fact"><span class="emoji" aria-hidden="true">🔋</span><p class="value">80%</p><p class="sub">battery cap, so a battery that never unplugs lasts longer</p></div>
-      <div class="card fact"><span class="emoji" aria-hidden="true">💾</span><p class="value" data-stat="backups">17</p><p class="sub">nightly backups kept on its second drive</p></div>
+      <div class="card fact"><span class="emoji" aria-hidden="true">💾</span><p class="value count" data-stat="backups">17</p><p class="sub">nightly backups kept on its second drive</p></div>
     </div>
   </div>
 </section>
@@ -192,7 +217,7 @@
       <div class="card step"><span class="n">1</span><div><h3>I send a message</h3><p>From my phone, in Discord. Each channel is its own conversation, so several tasks can run at the same time.</p></div></div>
       <div class="card step"><span class="n">2</span><div><h3>The agent does the work</h3><p>It runs on the laptop itself: reads logs, edits code, runs the tests, and reports back in plain English.</p></div></div>
       <div class="card step"><span class="n">3</span><div><h3>A supervisor keeps it safe</h3><p>The agent can even rewrite its own Discord bot. A supervisor health-checks every new version, and if one fails it switches back to the last working version by itself.</p></div></div>
-      <div class="pill-stat"><b data-stat="self_upgrades">21</b><span>times the agent upgraded its own bot, each version health-checked before it took over</span></div>
+      <div class="pill-stat"><b class="count" data-stat="self_upgrades">21</b><span>times the agent upgraded its own bot, each version health-checked before it took over</span></div>
     </div>
   </div>
 
@@ -207,9 +232,9 @@
         <div class="scale" aria-hidden="true"><span>Fewer</span><i style="background:var(--h0)"></i><i style="background:var(--h1)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i><i style="background:var(--h4)"></i><span>More</span></div>
       </div>
       <div class="stat-rows">
-        <div><b data-stat="active_days">42</b><span>of <span data-stat="total_days">69</span> days had at least one task</span></div>
-        <div><b data-stat="week_total">89</b><span>tasks in the busiest week, <span data-stat="week_label">Nov 9–15</span></span></div>
-        <div><b data-stat="day_total">31</b><span>tasks on the busiest day, <span data-stat="day_label">Nov 12</span></span></div>
+        <div><b class="count" data-stat="active_days">42</b><span>of <span data-stat="total_days">69</span> days had at least one task</span></div>
+        <div><b class="count" data-stat="week_total">89</b><span>tasks in the busiest week, <span data-stat="week_label">Nov 9–15</span></span></div>
+        <div><b class="count" data-stat="day_total">31</b><span>tasks on the busiest day, <span data-stat="day_label">Nov 12</span></span></div>
       </div>
     </div>
     <p class="chart-note" data-stat="heat_note">Each square is one day; darker means more tasks. The busy week in mid-November is when I had it build its own alert system.</p>
@@ -227,16 +252,16 @@
         <div class="screen">
           <div class="screen-top"><b>Live translator</b><span>中文 ⇄ English</span></div>
           <div class="lines" id="lines"></div>
-          <div class="screen-bottom"><span class="mic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span>Listening…</span></div>
+          <div class="screen-bottom"><span class="mic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="wave" id="wave" aria-hidden="true"></span><span>Listening…</span></div>
         </div>
       </div>
       <p class="note" style="text-align:center">Replay with example sentences. The real app is private.</p>
     </div>
     <div class="stack">
       <div class="card stat-rows">
-        <div><b>~2 s</b><span>from the end of a sentence to its translation on the other phone</span></div>
-        <div><b>87%</b><span>meaning accuracy on recorded phone calls and meetings, graded blind</span></div>
-        <div><b data-stat="cost_per_sentence">0.4¢</b><span>per sentence: $<span data-stat="translation_cost">6.61</span> for all <span data-stat="sentences">1,486</span> sentences, at API prices</span></div>
+        <div><b class="count">~2 s</b><span>from the end of a sentence to its translation on the other phone</span></div>
+        <div><b class="count">87%</b><span>meaning accuracy on recorded phone calls and meetings, graded blind</span></div>
+        <div><b class="count" data-stat="cost_per_sentence">0.4¢</b><span>per sentence: $<span data-stat="translation_cost">6.61</span> for all <span data-stat="sentences">1,486</span> sentences, at API prices</span></div>
       </div>
       <div class="card how">
         <h3>How I made it fast</h3>
@@ -273,13 +298,25 @@
   <p class="kicker">Daily routine</p>
   <h2>What it does while I sleep</h2>
   <p class="section-lede">The server looks after itself. If something breaks, it tells me what happened, what it affects and what to do, in plain English.</p>
-  <ol class="card timeline">
-    <li><span class="when">Every minute</span><p>Checks that every service and website is up.</p></li>
-    <li><span class="when">Every hour</span><p>Checks the battery and keeps it at its 80% cap.</p></li>
-    <li><span class="when">3:30 AM</span><p>Backs up the main drive to the second drive.</p></li>
-    <li><span class="when">4:30 AM</span><p>An AI reviews anything that failed and fixes what it safely can.</p></li>
-    <li><span class="when">If something breaks</span><p>An AI reads the logs and sends a short report to my phone.</p></li>
-  </ol>
+  <div class="grid-2 routine-grid">
+    <figure class="card chart" id="clock">
+      <div class="chart-head">
+        <div><h3>Its day on a 24-hour clock</h3><p class="sub">When I send it tasks (every day so far), plus its night routine</p></div>
+        <button class="table-toggle" type="button" aria-expanded="false">Show table</button>
+      </div>
+      <div class="plot clock-plot" id="clock-plot"></div>
+      <div class="scale" aria-hidden="true"><span>Fewer tasks</span><i style="background:var(--h0)"></i><i style="background:var(--h1)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i><i style="background:var(--h4)"></i><span>More</span></div>
+      <div class="table-wrap" hidden></div>
+    </figure>
+    <ol class="card timeline vertical">
+      <li><span class="when">Every minute</span><p>Checks that every service and website is up.</p></li>
+      <li><span class="when">Every hour</span><p>Checks the battery and keeps it at its 80% cap.</p></li>
+      <li><span class="when"><span class="mark">1</span>3:30 AM</span><p>Backs up the main drive to the second drive.</p></li>
+      <li><span class="when"><span class="mark">2</span>4:30 AM</span><p>An AI reviews anything that failed and fixes what it safely can.</p></li>
+      <li><span class="when"><span class="mark">3</span>5:15 AM</span><p>Updates the numbers on this page.</p></li>
+      <li><span class="when">If something breaks</span><p>An AI reads the logs and sends a short report to my phone.</p></li>
+    </ol>
+  </div>
 </section>
 
 <section class="block" id="skills">

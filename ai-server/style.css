@@ -403,3 +403,161 @@ footer p { margin: 0; max-width: 46em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ===================== v2: night band, ticker, living hero, badges, clock, waveform ===================== */
+
+/* ---------- night-mode hero band ---------- */
+.night {
+  position: relative; overflow: hidden; color: #eef3fb;
+  --lid-1: #586377; --lid-2: #2f3642; --edge-1: #1c2130; --edge-2: #2b3343;
+  background:
+    radial-gradient(55% 60% at 78% 40%, rgba(51, 140, 237, 0.30), transparent 70%),
+    radial-gradient(35% 45% at 10% 6%, rgba(0, 184, 148, 0.14), transparent 70%),
+    linear-gradient(180deg, #070e1c 0%, #0a1529 52%, #0d1a31 74%, var(--page) 100%);
+  padding-bottom: 104px;
+}
+.night .wrap { position: relative; padding-bottom: 0; }
+.stars {
+  position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image:
+    radial-gradient(1.3px 1.3px at 8% 18%, #fff, transparent), radial-gradient(1px 1px at 22% 58%, #cfe0ff, transparent),
+    radial-gradient(1.5px 1.5px at 35% 10%, #fff, transparent), radial-gradient(1px 1px at 47% 36%, #dbe8ff, transparent),
+    radial-gradient(1.3px 1.3px at 62% 7%, #fff, transparent), radial-gradient(1px 1px at 71% 64%, #cfe0ff, transparent),
+    radial-gradient(1.4px 1.4px at 87% 20%, #fff, transparent), radial-gradient(1px 1px at 94% 52%, #dbe8ff, transparent),
+    radial-gradient(1px 1px at 15% 80%, #fff, transparent), radial-gradient(1.2px 1.2px at 54% 74%, #cfe0ff, transparent),
+    radial-gradient(1px 1px at 28% 30%, #fff, transparent), radial-gradient(1.2px 1.2px at 79% 4%, #dbe8ff, transparent);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 82%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 82%);
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+@keyframes twinkle { from { opacity: .3; } to { opacity: .7; } }
+.night .handle { color: #fff; }
+.night .topbar nav a { color: #b3c1d7; }
+.night .topbar nav a:hover { color: #fff; }
+.night .btn { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.14); color: #eef3fb; }
+.night .btn:hover { border-color: rgba(255, 255, 255, 0.4); }
+.night .status { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.12); color: #c8d4e7; }
+.night h1 { color: #fff; }
+.night .lede { color: #b3c1d7; }
+.night .lede strong { color: #fff; }
+.night .seam { stroke: rgba(255, 255, 255, 0.12); }
+.night .bubble-box { filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.35)); }
+.floor-s1 { stop-color: #000; stop-opacity: .22; }
+.floor-s2 { stop-color: #000; stop-opacity: 0; }
+.night .floor-s1 { stop-color: #4f9dff; stop-opacity: .30; }
+.night .floor-s2 { stop-color: #4f9dff; stop-opacity: 0; }
+.night + .wrap .numbers { margin-top: -78px; position: relative; z-index: 1; }
+
+/* ---------- "last night" ticker ---------- */
+.ticker {
+  display: flex; align-items: center; gap: 14px; margin: 0 0 4px; padding: 8px 14px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.10); font-size: 14px; color: #c8d4e7;
+}
+.ticker[hidden] { display: none; }
+.ticker-label { flex: none; font-weight: 600; color: #fff; white-space: nowrap; }
+.ticker-viewport {
+  overflow: hidden; flex: 1; min-width: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+}
+.ticker-track { display: flex; gap: 36px; padding-right: 36px; width: max-content; animation: tick 48s linear infinite; }
+.ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
+.ticker-item { white-space: nowrap; }
+.ticker-item b { color: #8ec2ff; font-weight: 600; margin-right: 7px; font-variant-numeric: tabular-nums; }
+@keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker.static .ticker-viewport { -webkit-mask-image: none; mask-image: none; }
+.ticker.static .ticker-track { animation: none; flex-wrap: wrap; width: auto; gap: 4px 24px; }
+
+/* ---------- living hero ---------- */
+.hero-art { position: relative; }
+.hero-art::before {
+  content: ""; position: absolute; inset: 10% 6% 2% 12%; z-index: 0; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(circle at 60% 55%, rgba(51, 140, 237, 0.55), transparent 62%),
+              radial-gradient(circle at 28% 72%, rgba(0, 184, 148, 0.35), transparent 58%);
+  filter: blur(38px); animation: aurora 12s ease-in-out infinite alternate;
+}
+@keyframes aurora {
+  0% { transform: translate(-3%, 2%) scale(1); }
+  50% { transform: translate(4%, -3%) scale(1.08); }
+  100% { transform: translate(-1%, 3%) scale(.95); }
+}
+.hero-art svg { position: relative; z-index: 1; transition: transform .3s ease-out; will-change: transform; }
+.pop-g { transform-box: fill-box; transform-origin: center; }
+.pop-g.pop { animation: pop .55s cubic-bezier(.2, .9, .3, 1.35); }
+@keyframes pop { 0% { transform: scale(.88); opacity: .3; } 100% { transform: scale(1); opacity: 1; } }
+.leds.blink .pled { animation: ledblink .8s ease-in-out; }
+.leds.blink .pglow { animation: ledglow .8s ease-out; }
+@keyframes ledblink { 0%, 100% { opacity: 1; } 20% { opacity: .15; } 45% { opacity: 1; } 70% { opacity: .25; } }
+@keyframes ledglow { 0% { opacity: .95; } 100% { opacity: .15; } }
+
+/* ---------- achievement badges ---------- */
+.badges { margin-top: 28px; }
+.badges-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 12px; }
+.badges-head h2 { font-size: 20px; margin: 0; }
+.badges-head > span { color: var(--ink-2); font-size: 14px; }
+.badge-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.badge {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: center;
+  padding: 14px 16px; border-radius: 16px; background: var(--card); border: 1px solid var(--line);
+  box-shadow: 0 1px 2px var(--shadow); transition: transform .2s ease, box-shadow .2s ease;
+}
+.badge:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -14px rgba(17, 24, 39, 0.35); }
+.badge::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-120%); transition: transform .9s ease;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.6) 50%, transparent 65%);
+}
+.badge:hover::after { transform: translateX(120%); }
+.medal {
+  width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; color: #4a3500;
+  background: radial-gradient(circle at 35% 30%, #fffaf0, #f7dc8a 55%, #e2ab33);
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.65), 0 0 0 3px rgba(226, 171, 51, 0.22);
+}
+.badge b { display: block; font-size: 15px; }
+.badge div > span { color: var(--ink-2); font-size: 14px; }
+.badge .count, .badge [data-stat="peak_hour"] { color: var(--ink); font-weight: 650; }
+@media (prefers-color-scheme: dark) {
+  .badge::after { background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.12) 50%, transparent 65%); }
+}
+
+/* ---------- 24-hour clock + vertical timeline ---------- */
+.routine-grid { align-items: stretch; }
+.clock-plot { display: flex; justify-content: center; }
+.clock-plot svg { width: auto; }
+.clock-plot text.hr { fill: var(--ink-2); font-size: 12px; }
+.clock-plot text.big { fill: var(--ink); font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+.clock-plot text.small { fill: var(--ink-2); font-size: 12px; }
+.clock-plot .night-arc { fill: none; stroke: var(--grid); stroke-width: 6; stroke-linecap: round; }
+.clock-plot .marker circle { fill: var(--ink); stroke: var(--card); stroke-width: 2; }
+.clock-plot .marker text { fill: var(--card); font-size: 11px; font-weight: 700; }
+.timeline.vertical { grid-template-columns: 1fr; gap: 0; padding: 28px 24px 10px 30px; }
+.timeline.vertical li { padding: 0 0 18px 26px; }
+.timeline.vertical li::before { top: 6px; bottom: -6px; left: 5px; right: auto; width: 2px; height: auto; }
+.timeline.vertical li:last-child::before { display: none; }
+.timeline.vertical li::after { top: 2px; left: 0; }
+.mark {
+  display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; margin-right: 7px;
+  background: var(--ink); color: var(--card); font-size: 11px; font-weight: 700; vertical-align: 1px;
+}
+
+/* ---------- waveform in the phone ---------- */
+.wave { display: inline-flex; align-items: center; gap: 2px; height: 24px; }
+.wave i {
+  display: block; width: 3px; height: 24px; border-radius: 2px; background: var(--accent); opacity: .8;
+  transform: scaleY(.14); animation: wvIdle 2.4s ease-in-out infinite;
+}
+.screen.talking .wave i { animation: wv .8s ease-in-out infinite; }
+@keyframes wvIdle { 0%, 100% { transform: scaleY(.16); } 50% { transform: scaleY(.36); } }
+@keyframes wv { 0%, 100% { transform: scaleY(.14); } 50% { transform: scaleY(var(--amp, .9)); } }
+
+@media (max-width: 900px) {
+  .badge-list { grid-template-columns: repeat(2, 1fr); }
+  .night + .wrap .numbers { margin-top: -64px; }
+}
+@media (max-width: 560px) {
+  .ticker { font-size: 13px; padding: 7px 10px; gap: 10px; }
+  .ticker .long { display: none; }
+  .badge { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 8px; padding: 14px 10px; }
+  .medal { width: 46px; height: 46px; font-size: 21px; }
+  .night { padding-bottom: 86px; }
+  .timeline.vertical { padding: 24px 18px 6px 22px; }
+}
