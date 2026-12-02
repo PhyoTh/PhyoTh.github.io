@@ -355,7 +355,7 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 .how p b { color: var(--ink); font-weight: 600; }
 
 /* ---------- routine ---------- */
-.timeline { list-style: none; margin: 0; padding: 30px 26px 24px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.timeline { list-style: none; margin: 0; padding: 30px 26px 24px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
 .timeline li { position: relative; padding-top: 18px; }
 .timeline li::before { content: ""; position: absolute; top: 0; left: 0; right: -16px; height: 2px; background: var(--grid); }
 .timeline li:last-child::before { right: 0; }
@@ -404,7 +404,7 @@ footer p { margin: 0; max-width: 46em; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* ===================== v2: night band, ticker, living hero, badges, clock, waveform ===================== */
+/* ===================== v2: night band, ticker, living hero, badges, waveform ===================== */
 
 /* ---------- night-mode hero band ---------- */
 .night {
@@ -519,26 +519,6 @@ footer p { margin: 0; max-width: 46em; }
   .badge::after { background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.12) 50%, transparent 65%); }
 }
 
-/* ---------- 24-hour clock + vertical timeline ---------- */
-.routine-grid { align-items: stretch; }
-.clock-plot { display: flex; justify-content: center; }
-.clock-plot svg { width: auto; }
-.clock-plot text.hr { fill: var(--ink-2); font-size: 12px; }
-.clock-plot text.big { fill: var(--ink); font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
-.clock-plot text.small { fill: var(--ink-2); font-size: 12px; }
-.clock-plot .night-arc { fill: none; stroke: var(--grid); stroke-width: 6; stroke-linecap: round; }
-.clock-plot .marker circle { fill: var(--ink); stroke: var(--card); stroke-width: 2; }
-.clock-plot .marker text { fill: var(--card); font-size: 11px; font-weight: 700; }
-.timeline.vertical { grid-template-columns: 1fr; gap: 0; padding: 28px 24px 10px 30px; }
-.timeline.vertical li { padding: 0 0 18px 26px; }
-.timeline.vertical li::before { top: 6px; bottom: -6px; left: 5px; right: auto; width: 2px; height: auto; }
-.timeline.vertical li:last-child::before { display: none; }
-.timeline.vertical li::after { top: 2px; left: 0; }
-.mark {
-  display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; margin-right: 7px;
-  background: var(--ink); color: var(--card); font-size: 11px; font-weight: 700; vertical-align: 1px;
-}
-
 /* ---------- waveform in the phone ---------- */
 .wave { display: inline-flex; align-items: center; gap: 2px; height: 24px; }
 .wave i {
@@ -559,5 +539,4 @@ footer p { margin: 0; max-width: 46em; }
   .badge { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 8px; padding: 14px 10px; }
   .medal { width: 46px; height: 46px; font-size: 21px; }
   .night { padding-bottom: 86px; }
-  .timeline.vertical { padding: 24px 18px 6px 22px; }
 }

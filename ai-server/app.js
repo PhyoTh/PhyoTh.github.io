@@ -523,45 +523,6 @@
     setTimeout(() => { beat(); setInterval(beat, 3200); }, 900);
   }
 
-  // ---------- 24-hour clock ----------
-  const hourBin = (n, max) => (n === 0 ? 0 : Math.min(4, Math.max(1, Math.ceil((4 * n) / max))));
-  function renderClock(width) {
-    const size = Math.min(360, Math.max(250, width));
-    const c = size / 2, rO = size * 0.36, rI = size * 0.245;
-    const b = byHour() || new Array(24).fill(0);
-    const max = Math.max(1, ...b);
-    const svg = el("svg", { viewBox: `0 0 ${size} ${size}`, width: size, height: size, role: "group",
-      "aria-label": "Tasks per hour of the day on a 24-hour clock" });
-    const pt = (r, hr) => { const a = (hr / 24) * 2 * Math.PI - Math.PI / 2; return [c + r * Math.cos(a), c + r * Math.sin(a)]; };
-    const rn = rI - 11;
-    const [nx1, ny1] = pt(rn, 22), [nx2, ny2] = pt(rn, 30);
-    svg.append(el("path", { class: "night-arc", d: `M${nx1},${ny1} A${rn},${rn} 0 0 1 ${nx2},${ny2}` }));
-    const [mx, my] = pt(rn - 15, 2);
-    svg.append(el("text", { class: "small", x: mx, y: my + 4, "text-anchor": "middle" }, "night"));
-    for (let hr = 0; hr < 24; hr++) {
-      const n = b[hr] || 0;
-      const [x0, y0] = pt(rO, hr + 0.04), [x1, y1] = pt(rO, hr + 0.96), [x2, y2] = pt(rI, hr + 0.96), [x3, y3] = pt(rI, hr + 0.04);
-      const path = el("path", { class: "cell", style: `fill:var(--h${hourBin(n, max)})`,
-        d: `M${x0},${y0} A${rO},${rO} 0 0 1 ${x1},${y1} L${x2},${y2} A${rI},${rI} 0 0 0 ${x3},${y3} Z` });
-      svg.append(path);
-      bindTip(path, path, n === 1 ? "1 task" : `${n} tasks`, `${hourLabel(hr)} – ${hourLabel((hr + 1) % 24)}`);
-    }
-    [[0, "12 AM"], [6, "6 AM"], [12, "12 PM"], [18, "6 PM"]].forEach(([hr, label]) => {
-      const [x, y] = pt(rO + 24, hr);
-      svg.append(el("text", { class: "hr", x, y: y + 4, "text-anchor": "middle" }, label));
-    });
-    [[3.5, "1"], [4.5, "2"], [5.25, "3"]].forEach(([hr, label]) => {
-      const [x, y] = pt(rO + 10, hr);
-      const g = el("g", { class: "marker" });
-      g.append(el("circle", { cx: x, cy: y, r: 9 }), el("text", { x, y: y + 4, "text-anchor": "middle" }, label));
-      svg.append(g);
-    });
-    const ph = peakHour();
-    svg.append(el("text", { class: "big", x: c, y: c + 4, "text-anchor": "middle" }, ph === null ? "—" : hourLabel(ph)));
-    svg.append(el("text", { class: "small", x: c, y: c + 24, "text-anchor": "middle" }, "busiest hour"));
-    return svg;
-  }
-
   // ---------- waveform ----------
   function setupWave() {
     const w = $("#wave");
@@ -583,12 +544,6 @@
     responsive($("#speed-plot"), renderSpeed);
     responsive($("#models-plot"), renderModels);
     responsive($("#heat-plot"), renderHeat);
-    if (byHour()) {
-      responsive($("#clock-plot"), renderClock);
-      wireTable($("#clock"), makeTable(["Hour", "Tasks"], byHour().map((n, hr) => [`${hourLabel(hr)} – ${hourLabel((hr + 1) % 24)}`, String(n)]), [1]));
-    } else {
-      $("#clock").hidden = true;
-    }
 
     wireTable($("#speed"), makeTable(
       ["Sentence", "Original", "After"],
