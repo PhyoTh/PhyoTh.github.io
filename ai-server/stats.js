@@ -1,9 +1,9 @@
 // Numbers for this page, refreshed every night by the server itself. Totals only.
 window.STATS = {
- "updated": "2026-12-09T05:15-06:00",
- "as_of": "2026-12-09",
+ "updated": "2026-12-10T05:15-06:00",
+ "as_of": "2026-12-10",
  "start": "2026-09-24",
- "days_running": 76,
+ "days_running": 77,
  "tasks_total": 224,
  "tasks_per_day": {
   "2026-09-24": 6,
@@ -91,12 +91,12 @@ window.STATS = {
   "cpu_c": 66,
   "gpu_c": 47,
   "fan_pct": 38,
-  "at": "2026-12-09T05:15-06:00"
+  "at": "2026-12-10T05:15-06:00"
  },
  "last_night": [
   {
-   "time": "3:34 AM",
-   "text": "Backed up 101,003 files to the second drive in 11 s (329 changed, 18 copies kept)"
+   "time": "3:37 AM",
+   "text": "Backed up 101,012 files to the second drive in 48 s (328 changed, 18 copies kept)"
   },
   {
    "time": "4:30 AM",
