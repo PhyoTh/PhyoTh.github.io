@@ -1,9 +1,9 @@
 // Numbers for this page, refreshed every night by the server itself. Totals only.
 window.STATS = {
- "updated": "2026-12-11T05:15-06:00",
- "as_of": "2026-12-11",
+ "updated": "2026-12-12T05:15-06:00",
+ "as_of": "2026-12-12",
  "start": "2026-09-24",
- "days_running": 78,
+ "days_running": 79,
  "tasks_total": 224,
  "tasks_per_day": {
   "2026-09-24": 6,
@@ -80,7 +80,7 @@ window.STATS = {
  "translation_cost_usd": 6.64,
  "commits": 356,
  "projects": 12,
- "backups": 18,
+ "backups": 17,
  "longest_uptime": {
   "days": 49,
   "from": "2026-09-24",
@@ -88,15 +88,15 @@ window.STATS = {
   "current": false
  },
  "temps": {
-  "cpu_c": 60,
-  "gpu_c": 44,
+  "cpu_c": 66,
+  "gpu_c": 47,
   "fan_pct": 38,
-  "at": "2026-12-11T05:15-06:00"
+  "at": "2026-12-12T05:15-06:00"
  },
  "last_night": [
   {
-   "time": "3:30 AM",
-   "text": "Backed up 101,011 files to the second drive in 27 s (321 changed, 18 copies kept)"
+   "time": "3:40 AM",
+   "text": "Backed up 101,009 files to the second drive in 42 s (252 changed, 17 copies kept)"
   },
   {
    "time": "4:30 AM",
@@ -104,7 +104,7 @@ window.STATS = {
   },
   {
    "time": "5:15 AM",
-   "text": "CPU 60 °C, graphics card 44 °C, fan 38%"
+   "text": "CPU 66 °C, graphics card 47 °C, fan 38%"
   },
   {
    "time": "5:15 AM",
