@@ -1,10 +1,10 @@
 // Numbers for this page, refreshed every night by the server itself. Totals only.
 window.STATS = {
- "updated": "2026-12-28T05:15-06:00",
- "as_of": "2026-12-28",
+ "updated": "2026-12-29T05:15-06:00",
+ "as_of": "2026-12-29",
  "start": "2026-09-24",
- "days_running": 95,
- "tasks_total": 230,
+ "days_running": 96,
+ "tasks_total": 232,
  "tasks_per_day": {
   "2026-09-24": 6,
   "2026-09-27": 3,
@@ -48,13 +48,14 @@ window.STATS = {
   "2026-12-01": 9,
   "2026-12-06": 1,
   "2026-12-13": 4,
-  "2026-12-15": 2
+  "2026-12-15": 2,
+  "2026-12-29": 2
  },
  "tasks_by_hour": [
   5,
   6,
+  4,
   3,
-  2,
   3,
   0,
   2,
@@ -80,7 +81,7 @@ window.STATS = {
  "rollbacks": 0,
  "sentences": 1489,
  "translation_cost_usd": 6.64,
- "commits": 370,
+ "commits": 379,
  "projects": 14,
  "backups": 21,
  "longest_uptime": {
@@ -90,15 +91,15 @@ window.STATS = {
   "current": false
  },
  "temps": {
-  "cpu_c": 62,
-  "gpu_c": 43,
+  "cpu_c": 64,
+  "gpu_c": 45,
   "fan_pct": 38,
-  "at": "2026-12-28T05:15-06:00"
+  "at": "2026-12-29T05:15-06:00"
  },
  "last_night": [
   {
-   "time": "3:35 AM",
-   "text": "Backed up 110,708 files to the second drive in 18 s (55 changed, 21 copies kept)"
+   "time": "3:33 AM",
+   "text": "Backed up 111,070 files to the second drive in 45 s (1,723 changed, 21 copies kept)"
   },
   {
    "time": "4:30 AM",
@@ -106,7 +107,7 @@ window.STATS = {
   },
   {
    "time": "5:15 AM",
-   "text": "CPU 62 °C, graphics card 43 °C, fan 38%"
+   "text": "CPU 64 °C, graphics card 45 °C, fan 38%"
   },
   {
    "time": "5:15 AM",
