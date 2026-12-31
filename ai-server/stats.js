@@ -1,10 +1,10 @@
 // Numbers for this page, refreshed every night by the server itself. Totals only.
 window.STATS = {
- "updated": "2026-12-30T05:15-06:00",
- "as_of": "2026-12-30",
+ "updated": "2026-12-31T05:15-06:00",
+ "as_of": "2026-12-31",
  "start": "2026-09-24",
- "days_running": 97,
- "tasks_total": 232,
+ "days_running": 98,
+ "tasks_total": 233,
  "tasks_per_day": {
   "2026-09-24": 6,
   "2026-09-27": 3,
@@ -49,7 +49,8 @@ window.STATS = {
   "2026-12-06": 1,
   "2026-12-13": 4,
   "2026-12-15": 2,
-  "2026-12-29": 2
+  "2026-12-29": 2,
+  "2026-12-30": 1
  },
  "tasks_by_hour": [
   5,
@@ -65,7 +66,7 @@ window.STATS = {
   16,
   19,
   12,
-  12,
+  13,
   17,
   13,
   9,
@@ -81,7 +82,7 @@ window.STATS = {
  "rollbacks": 0,
  "sentences": 1489,
  "translation_cost_usd": 6.64,
- "commits": 379,
+ "commits": 382,
  "projects": 14,
  "backups": 21,
  "longest_uptime": {
@@ -91,15 +92,15 @@ window.STATS = {
   "current": false
  },
  "temps": {
-  "cpu_c": 62,
-  "gpu_c": 44,
+  "cpu_c": 66,
+  "gpu_c": 48,
   "fan_pct": 38,
-  "at": "2026-12-30T05:15-06:00"
+  "at": "2026-12-31T05:15-06:00"
  },
  "last_night": [
   {
-   "time": "3:37 AM",
-   "text": "Backed up 111,088 files to the second drive in 24 s (196 changed, 21 copies kept)"
+   "time": "3:40 AM",
+   "text": "Backed up 111,117 files to the second drive in 44 s (417 changed, 21 copies kept)"
   },
   {
    "time": "4:30 AM",
@@ -107,7 +108,7 @@ window.STATS = {
   },
   {
    "time": "5:15 AM",
-   "text": "CPU 62 °C, graphics card 44 °C, fan 38%"
+   "text": "CPU 66 °C, graphics card 48 °C, fan 38%"
   },
   {
    "time": "5:15 AM",
@@ -115,11 +116,11 @@ window.STATS = {
   },
   {
    "time": "Yesterday",
-   "text": "2 tasks from Discord"
+   "text": "1 task from Discord"
   },
   {
    "time": "5:15 AM",
-   "text": "No open alerts: every system healthy"
+   "text": "1 open alert waiting for me"
   }
  ]
 };
